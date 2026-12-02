@@ -1,8 +1,11 @@
 """Reproduce the 7-trade paper ledger from kalshi-btc-bot.
 
-The bot's trades.csv (2026-09-30) shows 4 losses and 3 wins for -$2.84.
+The bot's trades.csv (2026-09-30) shows 3 losses and 4 wins for -$2.84.
 This test replays those fills through the engine's accounting to verify
 the P&L math matches exactly. It is a sanity check, not a performance claim.
+
+The 7 settled paper trades are vendored as fixtures/trades.csv (exact copy
+of the bot's ledger) so the test runs anywhere, including CI.
 """
 from __future__ import annotations
 
@@ -15,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from backtest.engine import Fill, SettledTrade
 from backtest.fees import taker_fee_cents
 
-CSV = "/home/hatch/workspace/kalshi-btc-bot/data/trades.csv"
+CSV = os.path.join(os.path.dirname(__file__), "fixtures", "trades.csv")
 
 
 def test_ledger_reproduction():
