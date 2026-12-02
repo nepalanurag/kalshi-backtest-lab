@@ -1,5 +1,8 @@
 # Kalshi Backtest Lab
 
+[![CI](https://github.com/nepalanurag/kalshi-backtest-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/nepalanurag/kalshi-backtest-lab/actions/workflows/ci.yml)
+
+
 A statistically rigorous backtesting lab for Kalshi 15-minute BTC binary
 options (KXBTC15M). Five pre-registered, rule-based strategy arms run
 through an event-driven engine with exact Kalshi fees, then face the
